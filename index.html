@@ -1,0 +1,151 @@
+<<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Автосалон</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #111;
+    color: white;
+}
+
+header {
+    background: #000;
+    padding: 20px;
+    text-align: center;
+    font-size: 24px;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+}
+
+.car {
+    background: #1e1e1e;
+    border-radius: 15px;
+    width: 250px;
+    margin: 15px;
+    padding: 15px;
+    transition: 0.3s;
+}
+
+.car:hover {
+    transform: scale(1.05);
+}
+
+.car img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.price {
+    color: #00ff99;
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #00ff99;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #00cc77;
+}
+
+.filter {
+    text-align: center;
+    margin: 20px;
+}
+
+select {
+    padding: 10px;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🚗 Автосалон</header>
+
+<div class="filter">
+    <select onchange="filterCars(this.value)">
+        <option value="all">Все машины</option>
+        <option value="cheap">До 10 млн</option>
+        <option value="expensive">Дорогие</option>
+    </select>
+</div>
+
+<div class="container" id="cars"></div>
+
+<script>
+const cars = [
+    {
+        name: "BMW M4",
+        price: 25000000,
+        img: "https://images.unsplash.com/photo-1617531653332-bd46c24f2068"
+    },
+    {
+        name: "Toyota Camry",
+        price: 9000000,
+        img: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a"
+    },
+    {
+        name: "Mercedes AMG",
+        price: 30000000,
+        img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70"
+    },
+    {
+        name: "Lada Vesta",
+        price: 6000000,
+        img: "https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2"
+    }
+];
+
+function showCars(list) {
+    const container = document.getElementById("cars");
+    container.innerHTML = "";
+
+    list.forEach(car => {
+        container.innerHTML += `
+        <div class="car">
+            <img src="${car.img}">
+            <h3>${car.name}</h3>
+            <div class="price">${car.price.toLocaleString()} ₸</div>
+            <button onclick="buyCar('${car.name}')">Купить</button>
+        </div>
+        `;
+    });
+}
+
+function filterCars(type) {
+    if (type === "cheap") {
+        showCars(cars.filter(c => c.price <= 10000000));
+    } else if (type === "expensive") {
+        showCars(cars.filter(c => c.price > 10000000));
+    } else {
+        showCars(cars);
+    }
+}
+
+function buyCar(name) {
+    alert("Вы выбрали: " + name);
+}
+
+showCars(cars);
+</script>
+
+</body>
+</html>
